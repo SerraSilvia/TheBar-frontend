@@ -1,5 +1,8 @@
+// MainLayout.vue
+
 <template>
   <q-layout view="hHh lpR fFf" class="bg-cyber text-white">
+    <!-- ... q-header ... -->
     <q-header class="bg-black neon-bottom-border">
       <q-toolbar>
         <q-btn dense flat round icon="menu" class="neon-text-cyan" @click="toggleLeftDrawer" />
@@ -35,6 +38,20 @@
           <q-item-section>Els nostres còctels</q-item-section>
         </q-item>
 
+        <!-- AÑADIDO: Enlace para crear cóctel, solo para admins -->
+        <q-item
+          v-if="isAdmin"
+          clickable
+          v-ripple
+          to="/drink/create"
+          active-class="neon-active-item"
+        >
+          <q-item-section avatar>
+            <q-icon name="add_circle" />
+          </q-item-section>
+          <q-item-section>Afegir Còctel</q-item-section>
+        </q-item>
+
         <q-item clickable v-ripple to="/about" active-class="neon-active-item">
           <q-item-section avatar>
             <q-icon name="info" />
@@ -68,7 +85,7 @@
 </template>
 
 <script setup>
-import { ref } from 'vue'
+import { ref, computed } from 'vue'
 import { useRouter } from 'vue-router'
 import { useQuasar } from 'quasar'
 import { api } from 'boot/axios'
@@ -77,47 +94,43 @@ const leftDrawerOpen = ref(false)
 const router = useRouter()
 const $q = useQuasar()
 
-// 1. Creamos una referencia reactiva para saber si el usuario está logueado.
-//    La inicializamos comprobando si existe el token en localStorage.
 const isLoggedIn = ref(!!localStorage.getItem('user_token'))
 
-// 2. Función para manejar el Logout
+// AÑADIDO: Propiedad computada para verificar si el usuario es admin
+const isAdmin = computed(() => {
+  const userData = localStorage.getItem('user_data')
+  if (!userData) return false
+  try {
+    const user = JSON.parse(userData)
+    return user && user.isAdmin === true
+  } catch (e) {
+    console.error('Error parsing user data:', e)
+    return false
+  }
+})
+
 const handleLogout = () => {
-  // Limpiamos el localStorage
   localStorage.removeItem('user_token')
   localStorage.removeItem('user_data')
-
-  // Limpiamos la cabecera de autorización de Axios
   delete api.defaults.headers.common['Authorization']
-
-  // Actualizamos nuestro estado reactivo
   isLoggedIn.value = false
 
-  // Mostramos una notificación
   $q.notify({
     color: 'info',
     message: 'Has cerrado la sesión.',
     position: 'top',
     icon: 'info',
   })
-
-  // Redirigimos al usuario a la página de login
   router.push('/login')
 }
 
 const toggleLeftDrawer = () => {
   leftDrawerOpen.value = !leftDrawerOpen.value
 }
-
-// Opcional: Escuchar eventos de almacenamiento para sincronizar entre pestañas
-// window.addEventListener('storage', (event) => {
-//   if (event.key === 'user_token') {
-//     isLoggedIn.value = !!event.newValue
-//   }
-// })
 </script>
 
 <style scoped>
+/* ... tus estilos ... */
 /* Fondo base oscuro */
 .bg-cyber {
   background-color: #05050a;

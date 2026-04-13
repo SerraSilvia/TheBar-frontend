@@ -10,6 +10,11 @@ const routes = [
         meta: { requiresAuth: true },
       },
       {
+        path: '/drink/create',
+        component: () => import('pages/DrinkCreate.vue'),
+        meta: { requiresAuth: true, requiresAdmin: true },
+      },
+      {
         path: '/drink/:id',
         component: () => import('pages/DrinkDetail.vue'),
         props: true,
