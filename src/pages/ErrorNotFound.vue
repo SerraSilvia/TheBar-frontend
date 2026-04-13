@@ -6,7 +6,7 @@
       </div>
 
       <div class="text-h2" style="opacity:.4">
-        Oops. Nothing here...
+        Oops. No se ha encontrado el contenido...
       </div>
 
       <q-btn

@@ -1,0 +1,60 @@
+{
+    "drinks": [
+      {
+        "id": 1,
+        "nombre": "Mojito",
+        "precio": 8,
+        "ingredientes": ["Ron blanco", "Azúcar", "Lima", "Menta", "Agua con gas"],
+        "img": "https://example.com/mojito.jpg"
+      },
+      {
+        "id": 2,
+        "nombre": "Margarita",
+        "precio": 9,
+        "ingredientes": ["Tequila", "Triple seco", "Zumo de lima"],
+        "img": "https://example.com/margarita.jpg"
+      },
+      {
+        "id": 3,
+        "nombre": "Piña Colada",
+        "precio": 10,
+        "ingredientes": ["Ron blanco", "Crema de coco", "Zumo de piña"],
+        "img": "https://example.com/pina-colada.jpg"
+      },
+      {
+        "id": 4,
+        "nombre": "Daiquiri",
+        "precio": 8,
+        "ingredientes": ["Ron blanco", "Zumo de lima", "Jarabe de azúcar"],
+        "img": "https://example.com/daiquiri.jpg"
+      },
+      {
+        "id": 5,
+        "nombre": "Negroni",
+        "precio": 11,
+        "ingredientes": ["Ginebra", "Campari", "Vermut rojo"],
+        "img": "https://example.com/negroni.jpg"
+      },
+      {
+        "id": 6,
+        "nombre": "San Francisco",
+        "precio": 7,
+        "ingredientes": ["Zumo de naranja", "Zumo de limón", "Zumo de piña", "Granadina"],
+        "img": "https://example.com/san-francisco.jpg"
+      },
+      {
+        "id": 7,
+        "nombre": "Bloody Mary",
+        "precio": 10,
+        "ingredientes": ["Vodka", "Zumo de tomate", "Salsa Perrins", "Tabasco", "Sal de apio"],
+        "img": "https://example.com/bloody-mary.jpg"
+      },
+      {
+        "id": 8,
+        "nombre": "Blue Lagoon",
+        "precio": 9,
+        "ingredientes": ["Vodka", "Blue Curaçao", "Limonada"],
+        "img": "https://example.com/blue-lagoon.jpg"
+      }
+    ]
+  }
