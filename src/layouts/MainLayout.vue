@@ -5,18 +5,22 @@
         <q-btn dense flat round icon="menu" class="neon-text-cyan" @click="toggleLeftDrawer" />
 
         <q-toolbar-title class="neon-text-pink text-weight-bold tracking-widest flex items-center">
-          <svg viewBox="0 0 24 24" class="neon-glass-svg neon-text-cyan q-mr-sm">
-            <path
-              d="M7.5 3L12 11.5L16.5 3H7.5M12 11.5V19M12 19H8M12 19H16M12 19V21M12 21H8M12 21H16"
-              fill="none"
-              stroke="currentColor"
-              stroke-width="1.5"
-              stroke-linecap="round"
-              stroke-linejoin="round"
-            />
-          </svg>
+          <q-icon name="home" class="q-mr-sm" />
           NEON BAR
         </q-toolbar-title>
+
+        <!-- Botón de Logout en la cabecera (visible en pantallas grandes) -->
+        <q-btn
+          v-if="isLoggedIn"
+          @click="handleLogout"
+          flat
+          round
+          dense
+          icon="logout"
+          class="neon-text-cyan gt-sm"
+        >
+          <q-tooltip class="bg-primary">Cerrar Sesión</q-tooltip>
+        </q-btn>
       </q-toolbar>
     </q-header>
 
@@ -38,11 +42,21 @@
           <q-item-section>Qui som</q-item-section>
         </q-item>
 
-        <q-item clickable v-ripple to="/login" active-class="neon-active-item">
+        <q-separator dark class="q-my-md" />
+
+        <!-- Lógica condicional para Login/Logout -->
+        <q-item v-if="!isLoggedIn" clickable v-ripple to="/login" active-class="neon-active-item">
           <q-item-section avatar>
             <q-icon name="login" />
           </q-item-section>
           <q-item-section>Login</q-item-section>
+        </q-item>
+
+        <q-item v-else clickable v-ripple @click="handleLogout">
+          <q-item-section avatar>
+            <q-icon name="logout" />
+          </q-item-section>
+          <q-item-section>Logout</q-item-section>
         </q-item>
       </q-list>
     </q-drawer>
@@ -50,37 +64,57 @@
     <q-page-container>
       <router-view />
     </q-page-container>
-
-    <q-footer class="bg-black neon-top-border lt-md">
-      <q-tabs
-        align="justify"
-        class="text-cyan"
-        active-color="pink-13"
-        indicator-color="transparent"
-      >
-        <q-route-tab to="/drinks" icon="local_bar" label="Còctels" />
-        <q-route-tab to="/about" icon="info" label="Qui som" />
-        <q-route-tab to="/login" icon="login" label="Login" />
-      </q-tabs>
-    </q-footer>
   </q-layout>
 </template>
 
-<script>
+<script setup>
 import { ref } from 'vue'
+import { useRouter } from 'vue-router'
+import { useQuasar } from 'quasar'
+import { api } from 'boot/axios'
 
-export default {
-  setup() {
-    const leftDrawerOpen = ref(false)
+const leftDrawerOpen = ref(false)
+const router = useRouter()
+const $q = useQuasar()
 
-    return {
-      leftDrawerOpen,
-      toggleLeftDrawer() {
-        leftDrawerOpen.value = !leftDrawerOpen.value
-      },
-    }
-  },
+// 1. Creamos una referencia reactiva para saber si el usuario está logueado.
+//    La inicializamos comprobando si existe el token en localStorage.
+const isLoggedIn = ref(!!localStorage.getItem('user_token'))
+
+// 2. Función para manejar el Logout
+const handleLogout = () => {
+  // Limpiamos el localStorage
+  localStorage.removeItem('user_token')
+  localStorage.removeItem('user_data')
+
+  // Limpiamos la cabecera de autorización de Axios
+  delete api.defaults.headers.common['Authorization']
+
+  // Actualizamos nuestro estado reactivo
+  isLoggedIn.value = false
+
+  // Mostramos una notificación
+  $q.notify({
+    color: 'info',
+    message: 'Has cerrado la sesión.',
+    position: 'top',
+    icon: 'info',
+  })
+
+  // Redirigimos al usuario a la página de login
+  router.push('/login')
 }
+
+const toggleLeftDrawer = () => {
+  leftDrawerOpen.value = !leftDrawerOpen.value
+}
+
+// Opcional: Escuchar eventos de almacenamiento para sincronizar entre pestañas
+// window.addEventListener('storage', (event) => {
+//   if (event.key === 'user_token') {
+//     isLoggedIn.value = !!event.newValue
+//   }
+// })
 </script>
 
 <style scoped>
@@ -100,11 +134,6 @@ export default {
   box-shadow: 4px 0 15px rgba(255, 0, 255, 0.2);
 }
 
-.neon-top-border {
-  border-top: 2px solid #00ffff;
-  box-shadow: 0 -4px 15px rgba(0, 255, 255, 0.3);
-}
-
 /* Textos e iconos brillantes */
 .neon-text-cyan {
   color: #00ffff !important;
@@ -118,15 +147,6 @@ export default {
   text-shadow:
     0 0 5px #ff00ff,
     0 0 10px #ff00ff;
-}
-
-/* Estilo específico para el icono SVG de la copa */
-.neon-glass-svg {
-  height: 28px; /* Un poco más grande para que destaque */
-  width: 28px;
-  /* El color se aplica con la clase neon-text-cyan, 
-     pero para el SVG el brillo se aplica mejor con drop-shadow */
-  filter: drop-shadow(0 0 4px #00ffff) drop-shadow(0 0 8px #00ffff);
 }
 
 /* Estilo para el ítem seleccionado en el menú lateral */

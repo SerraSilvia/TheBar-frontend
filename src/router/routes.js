@@ -3,9 +3,18 @@ const routes = [
     path: '/',
     component: () => import('layouts/MainLayout.vue'),
     children: [
-      { path: '', component: () => import('pages/IndexPage.vue') },
-      { path: '/drinks', component: () => import('pages/DrinksPage.vue') },
-      { path: '/drink/:id', component: () => import('pages/DrinkDetail.vue'), props: true },
+      { path: '', component: () => import('pages/IndexPage.vue'), meta: { requiresAuth: true } },
+      {
+        path: '/drinks',
+        component: () => import('pages/DrinksPage.vue'),
+        meta: { requiresAuth: true },
+      },
+      {
+        path: '/drink/:id',
+        component: () => import('pages/DrinkDetail.vue'),
+        props: true,
+        meta: { requiresAuth: true },
+      },
       { path: '/about', component: () => import('pages/AboutPage.vue') },
       { path: '/login', component: () => import('pages/LoginPage.vue') },
       { path: '/error', component: () => import('pages/ErrorNotFound.vue') },
