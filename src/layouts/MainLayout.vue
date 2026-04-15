@@ -59,14 +59,22 @@ const toggleLeftDrawer = () => {
     <q-drawer show-if-above v-model="leftDrawerOpen" side="left" class="bg-black neon-right-border">
       <q-list padding class="text-cyan text-weight-medium">
         <q-item-label header class="neon-text-pink tracking-widest">LA BARRA</q-item-label>
-        <q-item exact clickable v-ripple to="/" active-class="neon-active-item" class="q-mb-sm">
+        <q-item
+          v-if="isLoggedIn"
+          exact
+          clickable
+          v-ripple
+          to="/"
+          active-class="neon-active-item"
+          class="q-mb-sm"
+        >
           <q-item-section avatar>
             <q-icon name="home" />
           </q-item-section>
           <q-item-section>Inici</q-item-section>
         </q-item>
 
-        <q-item clickable v-ripple to="/drinks" active-class="neon-active-item">
+        <q-item v-if="isLoggedIn" clickable v-ripple to="/drinks" active-class="neon-active-item">
           <q-item-section avatar>
             <q-icon name="local_bar" />
           </q-item-section>
