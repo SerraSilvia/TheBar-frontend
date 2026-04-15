@@ -9,6 +9,20 @@
         <q-input
           dark
           standout="bg-grey-9 text-white"
+          v-model="form.name"
+          label="Nom de usuari"
+          label-color="cyan"
+          lazy-rules
+          :rules="[(val) => (val && val.length > 0) || 'Introdueix un nom d-usuari']"
+        >
+          <template v-slot:prepend>
+            <q-icon name="person" color="cyan" />
+          </template>
+        </q-input>
+
+        <q-input
+          dark
+          standout="bg-grey-9 text-white"
           v-model="form.email"
           label="Correu Electrònic"
           label-color="cyan"
@@ -70,33 +84,19 @@
 
 <script setup>
 import { ref } from 'vue'
-import { useQuasar } from 'quasar'
-// En un futuro, crearíamos un composable 'useRegister'
-// import { useRegister } from 'src/composables/useRegister'
+import { useRegister } from 'src/composables/useRegister'
 
-const $q = useQuasar()
-// const { loading, handleRegister } = useRegister()
+const { loading, handleRegister } = useRegister()
 
 const form = ref({
+  name: '',
   email: '',
   password: '',
   passwordConfirm: '',
 })
 
-const loading = ref(false) // Placeholder
-
 const submitForm = () => {
-  // Aquí llamaríamos a handleRegister(form.value)
-  console.log('Datos del formulario:', form.value)
-  loading.value = true
-  setTimeout(() => {
-    $q.notify({
-      color: 'positive',
-      message: 'Compte creat! Ara pots iniciar sessió.',
-      icon: 'check_circle',
-    })
-    loading.value = false
-  }, 1500)
+  handleRegister(form.value)
 }
 </script>
 
