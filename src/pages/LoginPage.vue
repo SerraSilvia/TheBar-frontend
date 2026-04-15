@@ -3,97 +3,90 @@
 import { useQuasar } from 'quasar'
 import { useLogin } from 'src/composables/useLogin'
 
-// 1. Obtener la instancia de Quasar y el composable (sin pasarle nada)
+//  Obtenir la instancia de Quasar i el composable
 const $q = useQuasar()
 const { formData, errors, isLoading, showPassword, handleLogin, handleInputChange } = useLogin()
 
-// 2. Crear una función 'submit' que orqueste todo
+// Crear submit
 const submitForm = async () => {
-  const result = await handleLogin() // Llama a la lógica del composable
+  const result = await handleLogin()
 
-  // 3. Si el resultado es exitoso, muestra la notificación de bienvenida
   if (result.success) {
     $q.notify({
       color: 'positive',
       message: `¡Bienvenido ${result.user.name}!`,
       position: 'top',
     })
-  }
-  // 4. Si hay un mensaje de error, muéstralo
-  else if (result.message) {
+  } else if (result.message) {
     $q.notify({
       color: 'negative',
       message: result.message,
       position: 'top',
     })
   }
-  // (Si la validación falla, los errores ya se muestran en el formulario,
-  // por lo que no siempre habrá un 'result.message')
 }
 </script>
 
 <template>
-  <q-page class="login-page flex flex-center">
-    <q-card flat class="login-card q-pa-lg text-white">
-      <!-- Título -->
+  <q-page class="bg-cyber flex flex-center">
+    <q-card flat class="login-card neon-border q-pa-lg text-white">
       <q-card-section class="text-center">
-        <div class="text-h4 text-grey-4">Inicia sesión</div>
+        <div class="text-h4 neon-text-pink text-weight-bold tracking-widest text-uppercase">
+          Inicia sessió
+        </div>
       </q-card-section>
 
-      <!-- Formulario -->
       <q-card-section>
-        <!-- El formulario ahora llama a 'submitForm' -->
         <q-form @submit.prevent="submitForm" class="q-gutter-md">
-          <!-- Email Input -->
           <q-input
             dark
             v-model="formData.email"
             outlined
-            label="Email"
+            label="Correu electrònic"
             type="email"
             autocomplete="email"
+            color="cyan"
             :error="!!errors.email"
             :error-message="errors.email"
             @blur="handleInputChange('email')"
             @input="handleInputChange('email')"
+            class="neon-input"
           >
             <template #prepend>
-              <q-icon name="email" />
+              <q-icon name="email" class="neon-text-cyan" />
             </template>
           </q-input>
 
-          <!-- Password Input -->
           <q-input
             dark
             v-model="formData.password"
             outlined
-            label="Contraseña"
+            label="Contrasenya"
             :type="showPassword ? 'text' : 'password'"
             autocomplete="current-password"
+            color="cyan"
             :error="!!errors.password"
             :error-message="errors.password"
             @blur="handleInputChange('password')"
             @input="handleInputChange('password')"
+            class="neon-input"
           >
             <template #prepend>
-              <q-icon name="lock" />
+              <q-icon name="lock" class="neon-text-cyan" />
             </template>
             <template #append>
               <q-icon
                 :name="showPassword ? 'visibility_off' : 'visibility'"
-                class="cursor-pointer"
+                class="cursor-pointer neon-text-cyan"
                 @click="showPassword = !showPassword"
               />
             </template>
           </q-input>
 
-          <!-- Submit Button -->
           <q-btn
             type="submit"
-            color="primary"
-            text-color="white"
-            label="Acceder"
-            class="full-width q-mt-lg"
+            label="Accedir"
+            class="neon-btn full-width q-mt-lg tracking-widest"
             size="lg"
             unelevated
             :loading="isLoading"
@@ -102,12 +95,11 @@ const submitForm = async () => {
         </q-form>
       </q-card-section>
 
-      <!-- Footer Links -->
       <q-card-section class="text-center q-pt-none">
-        <p class="text-grey-5">
-          ¿No tienes cuenta?
-          <router-link to="/register" class="text-primary text-weight-medium">
-            Regístrate aquí
+        <p class="text-grey-5 q-mt-md">
+          No tens compte?
+          <router-link to="/register" class="neon-text-cyan text-weight-medium custom-link">
+            Registra't aquí
           </router-link>
         </p>
       </q-card-section>
@@ -116,41 +108,77 @@ const submitForm = async () => {
 </template>
 
 <style scoped>
-.login-page {
-  background: #151515;
-  min-height: 100vh;
+/* Fons base fosc per mantenir coherència amb el layout */
+.bg-cyber {
+  background:
+    radial-gradient(circle at center, rgba(255, 0, 255, 0.05) 0%, transparent 70%), #151515;
 }
 
+/* Targeta de login amb vora neó cian */
 .login-card {
-  width: 100%;
-  max-width: 420px;
-  background-color: #151515;
+  padding: 20px;
+  max-width: 400px;
+  background-color: rgba(5, 5, 10, 0.8);
   backdrop-filter: blur(10px);
+  border: 1px solid #00ffff;
+  box-shadow:
+    0 0 20px rgba(0, 255, 255, 0.15),
+    inset 0 0 10px rgba(0, 255, 255, 0.05);
+  border-radius: 12px;
 }
 
-.text-primary {
-  color: #1976d2 !important;
+/* Colors de text Neó pur (sense text-shadow per mantenir nitidesa) */
+.neon-text-cyan {
+  color: #99ffff !important;
 }
 
-a.text-primary:hover {
-  text-decoration: underline;
+.neon-text-pink {
+  color: #ff99ff !important;
+  text-shadow: 0 0 8px rgba(255, 0, 255, 0.5);
 }
 
-.q-input {
-  transition: transform 0.2s ease;
+/* Espaiat de lletres tipus cartell */
+.tracking-widest {
+  letter-spacing: 0.15em;
 }
 
-.q-input:focus-within {
+/* Estils de l'enllaç de registre */
+.custom-link {
+  text-decoration: none;
+  transition: text-shadow 0.3s ease;
+}
+
+.custom-link:hover {
+  text-shadow: 0 0 8px #00ffff;
+}
+
+/* Botó estètica Neó Rosa */
+.neon-btn {
+  background: transparent !important;
+  color: #ff00ff !important;
+  border: 2px solid #ff00ff;
+  border-radius: 8px;
+  font-weight: bold;
+  transition: all 0.3s ease;
+}
+
+.neon-btn:hover {
+  background: rgba(255, 0, 255, 0.1) !important;
+  box-shadow: 0 0 15px rgba(255, 0, 255, 0.4);
   transform: translateY(-2px);
 }
 
-.q-btn {
-  transition:
-    background-color 0.3s ease,
-    transform 0.2s ease;
+/* Customització dels inputs de Quasar per donar-los un toc neó en fer focus */
+:deep(.q-field--outlined .q-field__control:before) {
+  border-color: rgba(0, 255, 255, 0.3);
 }
 
-.q-btn:hover {
-  transform: translateY(-2px);
+:deep(.q-field--outlined:hover .q-field__control:before) {
+  border-color: #00ffff;
+}
+
+:deep(.q-field--focused.q-field--outlined .q-field__control:after) {
+  border-color: #00ffff;
+  box-shadow: 0 0 8px rgba(0, 255, 255, 0.4);
 }
 </style>

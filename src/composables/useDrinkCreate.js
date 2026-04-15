@@ -31,6 +31,7 @@ export function useDrinkCreate() {
 
     // 2. Enviar a la API
     try {
+      // El interceptor de axios se encarga de añadir el token
       await api.post('/api/products', result.data)
 
       $q.notify({
@@ -46,7 +47,7 @@ export function useDrinkCreate() {
       console.error('Error creating drink:', err)
       $q.notify({
         color: 'negative',
-        message: err.response?.data?.statusMessage || 'Error al crear el cóctel.',
+        message: err.response?.data?.message || 'Error al crear el cóctel.',
         position: 'top',
         icon: 'error',
       })

@@ -1,7 +1,7 @@
 <template>
   <q-page padding class="bg-cyber">
     <div class="q-pa-md" style="max-width: 800px; margin: 0 auto">
-      <h1 class="text-h4 text-weight-bold neon-text-pink tracking-widest q-mb-lg text-center">
+      <h1 class="text-h5 text-weight-bold neon-text-pink tracking-widest q-mb-lg text-center">
         AFEGIR NOU CÒCTEL
       </h1>
 
@@ -95,8 +95,8 @@ const form = ref({
 // NOTA: Estos valores deberían venir de la API en un futuro.
 // Por ahora, los hardcodeamos basándonos en la estructura de tu BD.
 const typeOptions = [
-  { label: 'Amb Alcohol', value: 5 },
-  { label: 'Sense Alcohol', value: 6 },
+  { label: 'Amb Alcohol', value: 1 },
+  { label: 'Sense Alcohol', value: 2 },
 ]
 
 const submitForm = () => {

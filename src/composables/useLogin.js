@@ -3,10 +3,12 @@ import { ref, reactive } from 'vue'
 import { useRouter } from 'vue-router'
 import { api } from 'boot/axios'
 import { loginSchema } from 'src/utils/validationSchemas'
+import { useAuth } from './useAuth'
 
 // La función ya no necesita recibir '$q'
 export function useLogin() {
   const router = useRouter()
+  const { setAuthState } = useAuth()
 
   const formData = reactive({
     email: '',
@@ -57,13 +59,10 @@ export function useLogin() {
         password: formData.password,
       })
 
-      const token = response.data.token
-      const user = response.data.user
+      const { user, token } = response.data
 
-      localStorage.setItem('user_token', token)
-      localStorage.setItem('user_data', JSON.stringify(user))
-
-      api.defaults.headers.common['Authorization'] = `Bearer ${token}`
+      // Usamos la función centralizada para actualizar el estado global
+      setAuthState(token, user)
 
       // Redirige a la página principal
       router.push('/')

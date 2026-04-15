@@ -15,6 +15,12 @@ const routes = [
         meta: { requiresAuth: true, requiresAdmin: true },
       },
       {
+        path: '/drink/:id/edit',
+        component: () => import('pages/DrinkUpDel.vue'),
+        props: true,
+        meta: { requiresAuth: true, requiresAdmin: true },
+      },
+      {
         path: '/drink/:id',
         component: () => import('pages/DrinkDetail.vue'),
         props: true,
@@ -22,6 +28,8 @@ const routes = [
       },
       { path: '/about', component: () => import('pages/AboutPage.vue') },
       { path: '/login', component: () => import('pages/LoginPage.vue') },
+      { path: '/register', component: () => import('pages/RegisterUser.vue') },
+      { path: '/happy-hour', component: () => import('pages/HappyHour.vue') },
       { path: '/error', component: () => import('pages/ErrorNotFound.vue') },
     ],
   },

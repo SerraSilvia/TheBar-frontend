@@ -1,22 +1,21 @@
-<!-- filepath: IndexPage.vue -->
 <template>
   <q-page class="hero-container">
-    <!-- Capa oscura sobre la imagen para mejorar la legibilidad del texto -->
     <div class="hero-overlay"></div>
 
-    <!-- Contenido centrado -->
     <div class="hero-content text-center">
-      <h1 class="hero-title">Neon <span>Bar</span></h1>
+      <h1 class="hero-title text-uppercase tracking-widest">
+        The <span class="neon-text-pink">Bar</span>
+      </h1>
 
-      <p class="hero-subtitle">
+      <p class="hero-subtitle text-weight-light">
         Un bar dedicat exclusivament a la cocteleria no és només un lloc per beure, és un laboratori
         de sabors i un refugi pels sentits.
       </p>
 
       <q-btn
         to="/drinks"
-        class="cta-button"
-        label="Ver Cócteles"
+        class="neon-btn-cyan tracking-widest"
+        label="Veure Còctels"
         size="lg"
         unelevated
         icon-right="local_bar"
@@ -25,19 +24,15 @@
   </q-page>
 </template>
 
-<script setup>
-// No se necesita lógica de script para esta página estática
-</script>
-
 <style scoped>
 .hero-container {
   /* Ocupa todo el alto disponible menos la barra de navegación superior */
-  height: calc(100vh - 50px); /* Ajusta 50px a la altura real de tu NavBar */
+  height: calc(100vh - 50px);
   width: 100%;
   padding: 20px;
 
   /* --- Imagen de Fondo --- */
-  background-image: url('https://img.freepik.com/foto-gratis/coctel-decoracion-generativa-lima-limon-fresa-ai_188544-12376.jpg?semt=ais_rp_progressive&w=740&q=80');
+  background-image: url('https://img.freepik.com/fotos-premium/vaso-martini-aceituna-mostrador-barra-bar-debilmente-iluminado_204719-126759.jpg?semt=ais_hybrid&w=740&q=80');
   background-size: cover;
   background-position: center;
 
@@ -47,17 +42,22 @@
   justify-content: center;
   align-items: center;
   color: white;
+  overflow: hidden;
 }
 
 .hero-overlay {
-  /* Capa oscura semitransparente */
+  /* Capa oscura semitransparente con un toque del degradado de la app */
   position: absolute;
   top: 0;
   left: 0;
   width: 100%;
   height: 100%;
-  background: rgba(18, 18, 18, 0.7); /* Usa el color $dark-page con opacidad */
-  backdrop-filter: blur(2px); /* Opcional: añade un ligero desenfoque al fondo */
+  background: radial-gradient(
+    circle at center,
+    rgba(255, 0, 255, 0.1) 0%,
+    rgba(5, 5, 10, 0.85) 100%
+  );
+  backdrop-filter: blur(2px); /* Desenfoca un poco más el fondo para resaltar el texto */
   z-index: 1;
 }
 
@@ -67,43 +67,54 @@
   max-width: 800px;
 }
 
+/* Título principal */
 .hero-title {
-  font-size: clamp(2.5rem, 8vw, 4.5rem); /* Tamaño de fuente adaptable */
-  font-weight: 800;
-  text-transform: uppercase;
-  letter-spacing: 1.5px;
+  font-size: clamp(3rem, 8vw, 5.5rem);
+  font-weight: 900;
   line-height: 1.1;
   margin-bottom: 1rem;
-  text-shadow: 2px 2px 8px rgba(0, 0, 0, 0.5);
+  text-shadow: 2px 2px 10px rgba(0, 0, 0, 0.8);
 }
 
-.hero-title span {
-  /* Usa el color primario de Quasar */
-  color: #1976d2;
+/* Espaciado de letras futurista */
+.tracking-widest {
+  letter-spacing: 0.15em;
 }
 
+/* Color Neón Rosa para la palabra "Bar" */
+.neon-text-pink {
+  color: #ff99ff !important;
+  text-shadow: 0 0 15px rgba(255, 0, 255, 0.7);
+}
+
+/* Subtítulo */
 .hero-subtitle {
-  font-size: clamp(1rem, 3vw, 1.25rem); /* Tamaño de fuente adaptable */
-  margin: 1.5rem 0 2.5rem 0;
+  font-size: clamp(1.1rem, 3vw, 1.4rem);
+  margin: 1.5rem 0 3rem 0;
   color: #e0e0e0;
-  max-width: 600px;
+  max-width: 650px;
   margin-left: auto;
   margin-right: auto;
   line-height: 1.6;
+  text-shadow: 1px 1px 5px rgba(0, 0, 0, 0.8);
 }
 
-.cta-button {
-  background: #1976d2; /* Color primario */
-  color: white;
-  font-weight: bold;
+/* Botón Neón Cian */
+.neon-btn-cyan {
+  background: transparent !important;
+  color: #00ffff !important;
+  border: 2px solid #00ffff;
   border-radius: 8px;
-  transition:
-    transform 0.3s ease,
-    box-shadow 0.3s ease;
+  font-weight: bold;
+  padding: 10px 30px;
+  transition: all 0.3s ease;
 }
 
-.cta-button:hover {
+.neon-btn-cyan:hover {
+  background: rgba(0, 255, 255, 0.1) !important;
+  box-shadow:
+    0 0 20px rgba(0, 255, 255, 0.4),
+    inset 0 0 10px rgba(0, 255, 255, 0.2);
   transform: translateY(-3px);
-  box-shadow: 0 10px 20px rgba(25, 118, 210, 0.3);
 }
 </style>
