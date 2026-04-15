@@ -1,21 +1,20 @@
 import { boot } from 'quasar/wrappers'
+import { useAuth } from 'src/composables/useAuth'
 
 export default boot(({ router }) => {
+  // Obtenemos el estado y las funciones que necesitamos
+  const { isLoggedIn, isAdmin } = useAuth() // Ya no necesitamos initializeAuth
+
+  // El guardián de navegación permanece igual
   router.beforeEach((to, from, next) => {
-    // 1. Comprueba si la ruta a la que se intenta acceder requiere autenticación.
     const requiresAuth = to.matched.some((record) => record.meta.requiresAuth)
+    const requiresAdmin = to.matched.some((record) => record.meta.requiresAdmin)
 
-    // 2. Comprueba si el usuario está autenticado (si existe el token).
-    const isAuthenticated = localStorage.getItem('user_token')
-
-    // 3. Lógica de redirección
-    if (requiresAuth && !isAuthenticated) {
-      // Si la ruta requiere autenticación y el usuario no está logueado,
-      // redirige a la página de login.
+    if (requiresAuth && !isLoggedIn.value) {
       next('/login')
+    } else if (requiresAdmin && !isAdmin.value) {
+      next('/error')
     } else {
-      // En cualquier otro caso (la ruta no requiere autenticación, o el usuario sí está logueado),
-      // permite que la navegación continúe.
       next()
     }
   })
