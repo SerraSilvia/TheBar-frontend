@@ -103,13 +103,6 @@ const toggleLeftDrawer = () => {
           <q-item-section>Afegir Còctel</q-item-section>
         </q-item>
 
-        <q-item v-if="isAdmin" clickable v-ripple to="/drinks" active-class="neon-active-item">
-          <q-item-section avatar>
-            <q-icon name="edit_note" />
-          </q-item-section>
-          <q-item-section>Modificar / Eliminar</q-item-section>
-        </q-item>
-
         <q-separator dark class="q-my-md" />
 
         <!-- Lógica condicional para Login/Logout -->
